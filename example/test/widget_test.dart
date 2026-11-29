@@ -17,7 +17,7 @@ void main() {
       await tester.pumpWidget(const MyApp());
 
       // Verify that the app title is displayed
-      expect(find.text('Flutter Demo Home Page'), findsOneWidget);
+      expect(find.text('floscilloscope streaming demo'), findsOneWidget);
 
       // Verify that both oscilloscope widgets are present
       expect(find.byType(SimpleOscilloscope), findsOneWidget);
