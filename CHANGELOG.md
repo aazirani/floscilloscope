@@ -45,11 +45,6 @@
 
 * Fixed threshold dialog text field displaying negative values incorrectly in RTL locales.
 
-## 1.1.3
-
-* Threshold is now parent-controlled when no `onThresholdValueChanged` callback is supplied. In `SimpleOscilloscope` and `AlternativeSimpleOscilloscope`, finishing a threshold slider drag or submitting the threshold dialog without a callback now reverts the internal threshold to the `threshold` prop instead of silently committing the dragged value and desyncing from the source of truth. Provide `onThresholdValueChanged` to make threshold changes persistent.
-* Exposed `SimpleOscilloscopeState` publicly (matching `AlternativeSimpleOscilloscopeState`) with a `@visibleForTesting currentThresholdValue` getter/setter so the threshold state can be asserted in tests.
-
 ## 1.1.2
 
 * Fixed stale trailing points remaining on the `AlternativeSimpleOscilloscope` chart when a series is replaced with a shorter list. Data updates are now pushed through `ChartSeriesController.updateDataSource`, which also avoids a full `SfCartesianChart` rebuild on data-only changes.
@@ -61,3 +56,15 @@
 * Added a streaming (timer-driven) example that exercises the real-time update path of both oscilloscopes.
 * Cleanup: removed a dead `identical()` guard, switched to plain `GlobalKey` types, re-measure slider padding when axis config changes, reuse an index buffer for data updates, and use `Object.hash` for `OscilloscopePoint.hashCode`.
 * BREAKING (minor): made `calculateZoomedMin`/`calculateZoomedMax` private (they were undocumented internal helpers).
+
+## 1.1.3
+
+* Threshold is now parent-controlled when no `onThresholdValueChanged` callback is supplied. In `SimpleOscilloscope` and `AlternativeSimpleOscilloscope`, finishing a threshold slider drag or submitting the threshold dialog without a callback now reverts the internal threshold to the `threshold` prop instead of silently committing the dragged value and desyncing from the source of truth. Provide `onThresholdValueChanged` to make threshold changes persistent.
+* Exposed `SimpleOscilloscopeState` publicly (matching `AlternativeSimpleOscilloscopeState`) with a `@visibleForTesting currentThresholdValue` getter/setter so the threshold state can be asserted in tests.
+
+## 1.2.0
+
+* Upgraded the Syncfusion dependencies (`syncfusion_flutter_charts`, `syncfusion_flutter_core`, `syncfusion_flutter_sliders`) from `^34.1.33` to `^35.2.13` and `fl_chart` from `^1.2.0` to `^1.3.2`, in both the package and the example app.
+* Upgraded the example app's `cupertino_icons` to `^2.0.0`.
+* BREAKING: raised the minimum Dart SDK to `^3.12.0` and Flutter to `>=3.44.0`, as required by Syncfusion 35.
+* Fixed CHANGELOG ordering (1.1.3 now after 1.1.2).
