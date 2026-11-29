@@ -68,3 +68,8 @@
 * Upgraded the example app's `cupertino_icons` to `^2.0.0`.
 * BREAKING: raised the minimum Dart SDK to `^3.12.0` and Flutter to `>=3.44.0`, as required by Syncfusion 35.
 * Fixed CHANGELOG ordering (1.1.3 now after 1.1.2).
+
+## 1.3.0
+
+* Moved from the framework's `package:flutter/material.dart` to `package:material_ui/material_ui.dart`, where Material lives since Flutter 3.47. The oscilloscopes and the threshold slider now read the app's `material_ui` theme (`Theme.of(context).primaryColor`, `disabledColor`), as Syncfusion 35 already does, so apps on `material_ui` need no compatibility bridge for this package. The example app and the README use `material_ui` too.
+* BREAKING: raised the minimum Dart SDK to `^3.13.0` and Flutter to `>=3.47.0`, as required by `material_ui`.

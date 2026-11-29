@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_test/flutter_test.dart';
 import 'package:floscilloscope/floscilloscope.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   group('OscilloscopeAxisChartData', () {
@@ -113,10 +113,7 @@ void main() {
 
     test('should handle single data series', () {
       final singleSeries = [
-        [
-          const OscilloscopePoint(0, 0),
-          const OscilloscopePoint(1, 1),
-        ]
+        [const OscilloscopePoint(0, 0), const OscilloscopePoint(1, 1)],
       ];
 
       final data = OscilloscopeAxisChartData(
@@ -133,7 +130,7 @@ void main() {
 
     test('should handle threshold callback', () {
       double? callbackValue;
-      
+
       final data = OscilloscopeAxisChartData(
         dataPoints: testDataPoints,
         horizontalAxisLabel: 'Time',
@@ -144,7 +141,7 @@ void main() {
       );
 
       expect(data.onThresholdValueChanged, isNotNull);
-      
+
       // Test callback execution
       data.onThresholdValueChanged!(2.5);
       expect(callbackValue, equals(2.5));

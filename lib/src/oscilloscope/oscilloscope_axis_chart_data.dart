@@ -1,5 +1,5 @@
 import 'package:floscilloscope/src/oscilloscope/oscilloscope_point.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Configuration and data model for oscilloscope chart widgets.
 ///

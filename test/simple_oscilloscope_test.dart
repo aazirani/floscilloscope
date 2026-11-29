@@ -1,6 +1,6 @@
 import 'package:floscilloscope/floscilloscope.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   group('SimpleOscilloscope Widget Tests', () {
@@ -23,13 +23,13 @@ void main() {
       );
     });
 
-    testWidgets('should render SimpleOscilloscope widget', (WidgetTester tester) async {
+    testWidgets('should render SimpleOscilloscope widget', (
+      WidgetTester tester,
+    ) async {
       await tester.pumpWidget(
         MaterialApp(
           home: Scaffold(
-            body: SimpleOscilloscope(
-              oscilloscopeAxisChartData: testData,
-            ),
+            body: SimpleOscilloscope(oscilloscopeAxisChartData: testData),
           ),
         ),
       );
@@ -37,7 +37,9 @@ void main() {
       expect(find.byType(SimpleOscilloscope), findsOneWidget);
     });
 
-    testWidgets('should display threshold slider when active', (WidgetTester tester) async {
+    testWidgets('should display threshold slider when active', (
+      WidgetTester tester,
+    ) async {
       final dataWithActiveSlider = OscilloscopeAxisChartData(
         dataPoints: testData.dataPoints,
         horizontalAxisLabel: testData.horizontalAxisLabel,
@@ -60,12 +62,14 @@ void main() {
 
       // Widget should render without errors when slider is active
       expect(find.byType(SimpleOscilloscope), findsOneWidget);
-      
+
       // Pump a frame to ensure all widgets are built
       await tester.pump();
     });
 
-    testWidgets('should handle threshold value updates', (WidgetTester tester) async {
+    testWidgets('should handle threshold value updates', (
+      WidgetTester tester,
+    ) async {
       final dataWithCallback = OscilloscopeAxisChartData(
         dataPoints: testData.dataPoints,
         horizontalAxisLabel: testData.horizontalAxisLabel,
@@ -102,9 +106,7 @@ void main() {
       await tester.pumpWidget(
         MaterialApp(
           home: Scaffold(
-            body: SimpleOscilloscope(
-              oscilloscopeAxisChartData: emptyData,
-            ),
+            body: SimpleOscilloscope(oscilloscopeAxisChartData: emptyData),
           ),
         ),
       );
@@ -112,17 +114,13 @@ void main() {
       expect(find.byType(SimpleOscilloscope), findsOneWidget);
     });
 
-    testWidgets('should handle multiple data series', (WidgetTester tester) async {
+    testWidgets('should handle multiple data series', (
+      WidgetTester tester,
+    ) async {
       final multiSeriesData = OscilloscopeAxisChartData(
         dataPoints: [
-          [
-            const OscilloscopePoint(0, 0),
-            const OscilloscopePoint(1, 1),
-          ],
-          [
-            const OscilloscopePoint(0, 1),
-            const OscilloscopePoint(1, 2),
-          ],
+          [const OscilloscopePoint(0, 0), const OscilloscopePoint(1, 1)],
+          [const OscilloscopePoint(0, 1), const OscilloscopePoint(1, 2)],
         ],
         horizontalAxisLabel: 'Time',
         verticalAxisLabel: 'Voltage',
@@ -145,71 +143,75 @@ void main() {
     });
 
     testWidgets(
-        'threshold slider drag-end without a callback reverts to the prop threshold',
-        (WidgetTester tester) async {
-      final key = GlobalKey<SimpleOscilloscopeState>();
-      final data = OscilloscopeAxisChartData(
-        dataPoints: testData.dataPoints,
-        horizontalAxisLabel: testData.horizontalAxisLabel,
-        verticalAxisLabel: testData.verticalAxisLabel,
-        horizontalAxisUnit: testData.horizontalAxisUnit,
-        verticalAxisUnit: testData.verticalAxisUnit,
-        threshold: 2.0,
-      );
+      'threshold slider drag-end without a callback reverts to the prop threshold',
+      (WidgetTester tester) async {
+        final key = GlobalKey<SimpleOscilloscopeState>();
+        final data = OscilloscopeAxisChartData(
+          dataPoints: testData.dataPoints,
+          horizontalAxisLabel: testData.horizontalAxisLabel,
+          verticalAxisLabel: testData.verticalAxisLabel,
+          horizontalAxisUnit: testData.horizontalAxisUnit,
+          verticalAxisUnit: testData.verticalAxisUnit,
+          threshold: 2.0,
+        );
 
-      await tester.pumpWidget(
-        MaterialApp(
-          home: Scaffold(
-            body: SimpleOscilloscope(
-              key: key,
-              oscilloscopeAxisChartData: data,
+        await tester.pumpWidget(
+          MaterialApp(
+            home: Scaffold(
+              body: SimpleOscilloscope(
+                key: key,
+                oscilloscopeAxisChartData: data,
+              ),
             ),
           ),
-        ),
-      );
+        );
 
-      final slider =
-          tester.widget<ThresholdSlider>(find.byType(ThresholdSlider));
-      slider.onChangeEnd(4.5);
-      await tester.pump();
+        final slider = tester.widget<ThresholdSlider>(
+          find.byType(ThresholdSlider),
+        );
+        slider.onChangeEnd(4.5);
+        await tester.pump();
 
-      expect(key.currentState!.currentThresholdValue, 2.0);
-    });
+        expect(key.currentState!.currentThresholdValue, 2.0);
+      },
+    );
 
     testWidgets(
-        'threshold slider drag-end with a callback commits the value and invokes the callback',
-        (WidgetTester tester) async {
-      final key = GlobalKey<SimpleOscilloscopeState>();
-      double? receivedValue;
-      final data = OscilloscopeAxisChartData(
-        dataPoints: testData.dataPoints,
-        horizontalAxisLabel: testData.horizontalAxisLabel,
-        verticalAxisLabel: testData.verticalAxisLabel,
-        horizontalAxisUnit: testData.horizontalAxisUnit,
-        verticalAxisUnit: testData.verticalAxisUnit,
-        threshold: 2.0,
-        onThresholdValueChanged: (value) => receivedValue = value,
-      );
+      'threshold slider drag-end with a callback commits the value and invokes the callback',
+      (WidgetTester tester) async {
+        final key = GlobalKey<SimpleOscilloscopeState>();
+        double? receivedValue;
+        final data = OscilloscopeAxisChartData(
+          dataPoints: testData.dataPoints,
+          horizontalAxisLabel: testData.horizontalAxisLabel,
+          verticalAxisLabel: testData.verticalAxisLabel,
+          horizontalAxisUnit: testData.horizontalAxisUnit,
+          verticalAxisUnit: testData.verticalAxisUnit,
+          threshold: 2.0,
+          onThresholdValueChanged: (value) => receivedValue = value,
+        );
 
-      await tester.pumpWidget(
-        MaterialApp(
-          home: Scaffold(
-            body: SimpleOscilloscope(
-              key: key,
-              oscilloscopeAxisChartData: data,
+        await tester.pumpWidget(
+          MaterialApp(
+            home: Scaffold(
+              body: SimpleOscilloscope(
+                key: key,
+                oscilloscopeAxisChartData: data,
+              ),
             ),
           ),
-        ),
-      );
+        );
 
-      final slider =
-          tester.widget<ThresholdSlider>(find.byType(ThresholdSlider));
-      slider.onChangeEnd(4.5);
-      await tester.pump();
+        final slider = tester.widget<ThresholdSlider>(
+          find.byType(ThresholdSlider),
+        );
+        slider.onChangeEnd(4.5);
+        await tester.pump();
 
-      expect(key.currentState!.currentThresholdValue, 4.5);
-      expect(receivedValue, 4.5);
-    });
+        expect(key.currentState!.currentThresholdValue, 4.5);
+        expect(receivedValue, 4.5);
+      },
+    );
 
     testWidgets('should handle extra plot lines', (WidgetTester tester) async {
       final dataWithExtraLines = OscilloscopeAxisChartData(
@@ -218,10 +220,7 @@ void main() {
         verticalAxisLabel: testData.verticalAxisLabel,
         horizontalAxisUnit: testData.horizontalAxisUnit,
         verticalAxisUnit: testData.verticalAxisUnit,
-        extraPlotLines: {
-          1.5: Colors.grey,
-          2.5: Colors.black,
-        },
+        extraPlotLines: {1.5: Colors.grey, 2.5: Colors.black},
       );
 
       await tester.pumpWidget(
@@ -237,62 +236,56 @@ void main() {
       expect(find.byType(SimpleOscilloscope), findsOneWidget);
     });
 
-    testWidgets(
-      'threshold resets to the new prop value on didUpdateWidget',
-      (WidgetTester tester) async {
-        final key = GlobalKey<SimpleOscilloscopeState>();
-        var data = OscilloscopeAxisChartData(
-          dataPoints: testData.dataPoints,
-          horizontalAxisLabel: testData.horizontalAxisLabel,
-          verticalAxisLabel: testData.verticalAxisLabel,
-          horizontalAxisUnit: testData.horizontalAxisUnit,
-          verticalAxisUnit: testData.verticalAxisUnit,
-          threshold: 2.0,
-          onThresholdValueChanged: (_) {},
-        );
+    testWidgets('threshold resets to the new prop value on didUpdateWidget', (
+      WidgetTester tester,
+    ) async {
+      final key = GlobalKey<SimpleOscilloscopeState>();
+      var data = OscilloscopeAxisChartData(
+        dataPoints: testData.dataPoints,
+        horizontalAxisLabel: testData.horizontalAxisLabel,
+        verticalAxisLabel: testData.verticalAxisLabel,
+        horizontalAxisUnit: testData.horizontalAxisUnit,
+        verticalAxisUnit: testData.verticalAxisUnit,
+        threshold: 2.0,
+        onThresholdValueChanged: (_) {},
+      );
 
-        await tester.pumpWidget(
-          MaterialApp(
-            home: Scaffold(
-              body: SimpleOscilloscope(
-                key: key,
-                oscilloscopeAxisChartData: data,
-              ),
-            ),
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: SimpleOscilloscope(key: key, oscilloscopeAxisChartData: data),
           ),
-        );
-        await tester.pumpAndSettle();
+        ),
+      );
+      await tester.pumpAndSettle();
 
-        final slider =
-            tester.widget<ThresholdSlider>(find.byType(ThresholdSlider));
-        slider.onChangeEnd(4.5);
-        await tester.pump();
-        expect(key.currentState!.currentThresholdValue, 4.5);
+      final slider = tester.widget<ThresholdSlider>(
+        find.byType(ThresholdSlider),
+      );
+      slider.onChangeEnd(4.5);
+      await tester.pump();
+      expect(key.currentState!.currentThresholdValue, 4.5);
 
-        data = OscilloscopeAxisChartData(
-          dataPoints: testData.dataPoints,
-          horizontalAxisLabel: testData.horizontalAxisLabel,
-          verticalAxisLabel: testData.verticalAxisLabel,
-          horizontalAxisUnit: testData.horizontalAxisUnit,
-          verticalAxisUnit: testData.verticalAxisUnit,
-          threshold: 6.0,
-          onThresholdValueChanged: (_) {},
-        );
-        await tester.pumpWidget(
-          MaterialApp(
-            home: Scaffold(
-              body: SimpleOscilloscope(
-                key: key,
-                oscilloscopeAxisChartData: data,
-              ),
-            ),
+      data = OscilloscopeAxisChartData(
+        dataPoints: testData.dataPoints,
+        horizontalAxisLabel: testData.horizontalAxisLabel,
+        verticalAxisLabel: testData.verticalAxisLabel,
+        horizontalAxisUnit: testData.horizontalAxisUnit,
+        verticalAxisUnit: testData.verticalAxisUnit,
+        threshold: 6.0,
+        onThresholdValueChanged: (_) {},
+      );
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: SimpleOscilloscope(key: key, oscilloscopeAxisChartData: data),
           ),
-        );
-        await tester.pumpAndSettle();
+        ),
+      );
+      await tester.pumpAndSettle();
 
-        expect(key.currentState!.currentThresholdValue, 6.0);
-      },
-    );
+      expect(key.currentState!.currentThresholdValue, 6.0);
+    });
 
     testWidgets(
       'dialog Update button reverts to prop threshold without callback',
@@ -319,7 +312,10 @@ void main() {
         );
         await tester.pumpAndSettle();
 
-        tester.widget<ThresholdSlider>(find.byType(ThresholdSlider)).onDoubleTap?.call();
+        tester
+            .widget<ThresholdSlider>(find.byType(ThresholdSlider))
+            .onDoubleTap
+            ?.call();
         await tester.pumpAndSettle();
 
         await tester.enterText(find.byType(TextFormField), '4.5');
@@ -330,44 +326,42 @@ void main() {
       },
     );
 
-    testWidgets(
-      'dialog Update button with callback commits the value',
-      (WidgetTester tester) async {
-        final key = GlobalKey<SimpleOscilloscopeState>();
-        double? receivedValue;
-        final data = OscilloscopeAxisChartData(
-          dataPoints: testData.dataPoints,
-          horizontalAxisLabel: testData.horizontalAxisLabel,
-          verticalAxisLabel: testData.verticalAxisLabel,
-          horizontalAxisUnit: testData.horizontalAxisUnit,
-          verticalAxisUnit: testData.verticalAxisUnit,
-          threshold: 2.0,
-          onThresholdValueChanged: (value) => receivedValue = value,
-        );
+    testWidgets('dialog Update button with callback commits the value', (
+      WidgetTester tester,
+    ) async {
+      final key = GlobalKey<SimpleOscilloscopeState>();
+      double? receivedValue;
+      final data = OscilloscopeAxisChartData(
+        dataPoints: testData.dataPoints,
+        horizontalAxisLabel: testData.horizontalAxisLabel,
+        verticalAxisLabel: testData.verticalAxisLabel,
+        horizontalAxisUnit: testData.horizontalAxisUnit,
+        verticalAxisUnit: testData.verticalAxisUnit,
+        threshold: 2.0,
+        onThresholdValueChanged: (value) => receivedValue = value,
+      );
 
-        await tester.pumpWidget(
-          MaterialApp(
-            home: Scaffold(
-              body: SimpleOscilloscope(
-                key: key,
-                oscilloscopeAxisChartData: data,
-              ),
-            ),
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: SimpleOscilloscope(key: key, oscilloscopeAxisChartData: data),
           ),
-        );
-        await tester.pumpAndSettle();
+        ),
+      );
+      await tester.pumpAndSettle();
 
-        tester.widget<ThresholdSlider>(find.byType(ThresholdSlider)).onDoubleTap?.call();
-        await tester.pumpAndSettle();
+      tester
+          .widget<ThresholdSlider>(find.byType(ThresholdSlider))
+          .onDoubleTap
+          ?.call();
+      await tester.pumpAndSettle();
 
-        await tester.enterText(find.byType(TextFormField), '4.5');
-        await tester.tap(find.widgetWithText(TextButton, 'Update'));
-        await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextFormField), '4.5');
+      await tester.tap(find.widgetWithText(TextButton, 'Update'));
+      await tester.pumpAndSettle();
 
-        expect(key.currentState!.currentThresholdValue, 4.5);
-        expect(receivedValue, 4.5);
-      },
-    );
-
+      expect(key.currentState!.currentThresholdValue, 4.5);
+      expect(receivedValue, 4.5);
+    });
   });
 }

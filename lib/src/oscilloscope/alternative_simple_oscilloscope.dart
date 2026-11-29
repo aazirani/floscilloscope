@@ -1,11 +1,11 @@
 import 'dart:async';
 
-import 'package:floscilloscope/src/oscilloscope/oscilloscope_point.dart';
 import 'package:floscilloscope/src/oscilloscope/oscilloscope_axis_chart_data.dart';
+import 'package:floscilloscope/src/oscilloscope/oscilloscope_point.dart';
 import 'package:floscilloscope/src/oscilloscope/threshold_slider.dart';
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:syncfusion_flutter_charts/charts.dart';
 
 /// An advanced oscilloscope widget with zoom/pan capabilities using Syncfusion charts.
@@ -141,9 +141,10 @@ class AlternativeSimpleOscilloscopeState
   Timer? _doubleTapTimer;
   int _pointerCount = 0;
   final _zoomPanBehavior = ZoomPanBehavior(
-      enablePanning: true,
-      enableMouseWheelZooming: true,
-      enableSelectionZooming: true);
+    enablePanning: true,
+    enableMouseWheelZooming: true,
+    enableSelectionZooming: true,
+  );
 
   @override
   void initState() {
@@ -151,14 +152,16 @@ class AlternativeSimpleOscilloscopeState
     _dataSources = widget.oscilloscopeAxisChartData.dataPoints
         .map((list) => List<OscilloscopePoint>.from(list))
         .toList();
-    _seriesControllers =
-        List<ChartSeriesController?>.generate(_dataSources.length, (_) => null);
+    _seriesControllers = List<ChartSeriesController?>.generate(
+      _dataSources.length,
+      (_) => null,
+    );
     _thresholdProgressbarMaximum =
         widget.oscilloscopeAxisChartData.verticalAxisValuePerDivision *
-            widget.oscilloscopeAxisChartData.numberOfDivisions;
+        widget.oscilloscopeAxisChartData.numberOfDivisions;
     _thresholdProgressbarMinimum =
         -widget.oscilloscopeAxisChartData.verticalAxisValuePerDivision *
-            widget.oscilloscopeAxisChartData.numberOfDivisions;
+        widget.oscilloscopeAxisChartData.numberOfDivisions;
     _thresholdValue = widget.oscilloscopeAxisChartData.threshold;
     _updateThresholdProgressbarValue(_thresholdValue);
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -178,8 +181,10 @@ class AlternativeSimpleOscilloscopeState
   void didUpdateWidget(covariant AlternativeSimpleOscilloscope oldWidget) {
     super.didUpdateWidget(oldWidget);
 
-    _handleDataUpdate(oldWidget.oscilloscopeAxisChartData.dataPoints,
-        widget.oscilloscopeAxisChartData.dataPoints);
+    _handleDataUpdate(
+      oldWidget.oscilloscopeAxisChartData.dataPoints,
+      widget.oscilloscopeAxisChartData.dataPoints,
+    );
 
     final bool axisConfigChanged =
         widget.oscilloscopeAxisChartData.verticalAxisValuePerDivision !=
@@ -218,15 +223,19 @@ class AlternativeSimpleOscilloscopeState
   /// No [setState] is needed for same-count updates, so high-frequency
   /// data-only refreshes skip a full [SfCartesianChart] reconciliation.
   void _handleDataUpdate(
-      List<List<OscilloscopePoint>> oldData,
-      List<List<OscilloscopePoint>> newData) {
+    List<List<OscilloscopePoint>> oldData,
+    List<List<OscilloscopePoint>> newData,
+  ) {
     if (newData.length != _dataSources.length) {
       setState(() {
         _seriesGen++;
-        _dataSources =
-            newData.map((list) => List<OscilloscopePoint>.from(list)).toList();
-        _seriesControllers =
-            List<ChartSeriesController?>.generate(_dataSources.length, (_) => null);
+        _dataSources = newData
+            .map((list) => List<OscilloscopePoint>.from(list))
+            .toList();
+        _seriesControllers = List<ChartSeriesController?>.generate(
+          _dataSources.length,
+          (_) => null,
+        );
       });
       return;
     }
@@ -255,13 +264,15 @@ class AlternativeSimpleOscilloscopeState
           controller.updateDataSource(updatedDataIndexes: _range(0, newLen));
         }
         controller.updateDataSource(
-            removedDataIndexes: _range(newLen, oldLen - newLen));
+          removedDataIndexes: _range(newLen, oldLen - newLen),
+        );
       } else {
         if (oldLen > 0) {
           controller.updateDataSource(updatedDataIndexes: _range(0, oldLen));
         }
         controller.updateDataSource(
-            addedDataIndexes: _range(oldLen, newLen - oldLen));
+          addedDataIndexes: _range(oldLen, newLen - oldLen),
+        );
       }
     }
   }
@@ -367,13 +378,20 @@ class AlternativeSimpleOscilloscopeState
   }
 
   double _calculateZoomedMin(
-      double currentMin, double currentMax, double zoomPosition) {
+    double currentMin,
+    double currentMax,
+    double zoomPosition,
+  ) {
     double range = currentMax - currentMin;
     return currentMin + range * zoomPosition;
   }
 
-  double _calculateZoomedMax(double zoomedMin, double currentMin,
-      double currentMax, double zoomFactor) {
+  double _calculateZoomedMax(
+    double zoomedMin,
+    double currentMin,
+    double currentMax,
+    double zoomFactor,
+  ) {
     double range = currentMax - currentMin;
     double zoomedRange = range * zoomFactor;
     return zoomedMin + zoomedRange;
@@ -390,160 +408,201 @@ class AlternativeSimpleOscilloscopeState
             child: Directionality(
               textDirection: TextDirection.ltr,
               child: Row(
-              children: [
-                Flexible(
+                children: [
+                  Flexible(
                     flex: 3,
                     child: RepaintBoundary(
-                        child: SfCartesianChart(
-                      tooltipBehavior: TooltipBehavior(
-                        enable: widget.oscilloscopeAxisChartData.enableTooltip,
-                        animationDuration: 0,
-                        duration: 1000,
-                        header: "",
-                        shouldAlwaysShow: true,
-                      ),
-                      onChartTouchInteractionDown: (tapArgs) {
-                        _doubleTapTimer ??=
-                            Timer(kDoubleTapTimeout, _resetDoubleTapTimer);
-                      },
-                      onChartTouchInteractionUp: (tapArgs) {
-                        // If the second tap is detected, increment the pointer count
-                        if (_doubleTapTimer != null &&
-                            _doubleTapTimer!.isActive) {
-                          _pointerCount++;
-                        }
-                        // If the pointer count is 2, then the double tap is detected
-                        if (_pointerCount == 2) {
-                          _resetDoubleTapTimer();
-                          setState(() {
-                            _zoomPanBehavior.reset();
-                            _zoomFactor = 1.0;
-                            _zoomPosition = 0.0;
+                      child: SfCartesianChart(
+                        tooltipBehavior: TooltipBehavior(
+                          enable:
+                              widget.oscilloscopeAxisChartData.enableTooltip,
+                          animationDuration: 0,
+                          duration: 1000,
+                          header: "",
+                          shouldAlwaysShow: true,
+                        ),
+                        onChartTouchInteractionDown: (tapArgs) {
+                          _doubleTapTimer ??= Timer(
+                            kDoubleTapTimeout,
+                            _resetDoubleTapTimer,
+                          );
+                        },
+                        onChartTouchInteractionUp: (tapArgs) {
+                          // If the second tap is detected, increment the pointer count
+                          if (_doubleTapTimer != null &&
+                              _doubleTapTimer!.isActive) {
+                            _pointerCount++;
+                          }
+                          // If the pointer count is 2, then the double tap is detected
+                          if (_pointerCount == 2) {
+                            _resetDoubleTapTimer();
+                            setState(() {
+                              _zoomPanBehavior.reset();
+                              _zoomFactor = 1.0;
+                              _zoomPosition = 0.0;
+                              _handleZoom();
+                            });
+                          }
+                        },
+                        zoomPanBehavior: _zoomPanBehavior,
+                        onZoomEnd: (zoom) {
+                          if (zoom.axis?.isVertical ?? false) {
+                            _zoomFactor = zoom.currentZoomFactor;
+                            _zoomPosition = zoom.currentZoomPosition;
                             _handleZoom();
-                          });
-                        }
-                      },
-                      zoomPanBehavior: _zoomPanBehavior,
-                      onZoomEnd: (zoom) {
-                        if (zoom.axis?.isVertical ?? false) {
-                          _zoomFactor = zoom.currentZoomFactor;
-                          _zoomPosition = zoom.currentZoomPosition;
-                          _handleZoom();
-                        }
-                      },
-                      margin: EdgeInsets.zero,
-                      enableAxisAnimation: false,
-                      primaryXAxis: NumericAxis(
-                        title: AxisTitle(
+                          }
+                        },
+                        margin: EdgeInsets.zero,
+                        enableAxisAnimation: false,
+                        primaryXAxis: NumericAxis(
+                          title: AxisTitle(
                             text: widget
-                                .oscilloscopeAxisChartData.horizontalAxisLabel),
-                        labelFormat:
-                            "{value}${widget.oscilloscopeAxisChartData.horizontalAxisUnit}",
-                        key: _primaryXAxisRenderKey,
-                        minimum: 0,
-                        maximum: widget.oscilloscopeAxisChartData
-                                .horizontalAxisValuePerDivision *
-                            widget.oscilloscopeAxisChartData.numberOfDivisions *
-                            2,
-                        edgeLabelPlacement: EdgeLabelPlacement.shift,
-                        minorGridLines: const MinorGridLines(width: 0),
-                        interval: widget.oscilloscopeAxisChartData
-                            .horizontalAxisValuePerDivision,
-                      ),
-                      primaryYAxis: NumericAxis(
-                        title: AxisTitle(
+                                .oscilloscopeAxisChartData
+                                .horizontalAxisLabel,
+                          ),
+                          labelFormat:
+                              "{value}${widget.oscilloscopeAxisChartData.horizontalAxisUnit}",
+                          key: _primaryXAxisRenderKey,
+                          minimum: 0,
+                          maximum:
+                              widget
+                                  .oscilloscopeAxisChartData
+                                  .horizontalAxisValuePerDivision *
+                              widget
+                                  .oscilloscopeAxisChartData
+                                  .numberOfDivisions *
+                              2,
+                          edgeLabelPlacement: EdgeLabelPlacement.shift,
+                          minorGridLines: const MinorGridLines(width: 0),
+                          interval: widget
+                              .oscilloscopeAxisChartData
+                              .horizontalAxisValuePerDivision,
+                        ),
+                        primaryYAxis: NumericAxis(
+                          title: AxisTitle(
                             text: widget
-                                .oscilloscopeAxisChartData.verticalAxisLabel),
-                        labelFormat:
-                            "{value}${widget.oscilloscopeAxisChartData.verticalAxisUnit}",
-                        plotBands: [
-                          PlotBand(
+                                .oscilloscopeAxisChartData
+                                .verticalAxisLabel,
+                          ),
+                          labelFormat:
+                              "{value}${widget.oscilloscopeAxisChartData.verticalAxisUnit}",
+                          plotBands: [
+                            PlotBand(
                               start: _thresholdProgressbarValue,
                               end: _thresholdProgressbarValue,
-                              borderColor:
-                                  Theme.of(context).primaryColor, // Line color
+                              borderColor: Theme.of(
+                                context,
+                              ).primaryColor, // Line color
                               borderWidth: 2,
                               dashArray: const <double>[5, 5],
-                              shouldRenderAboveSeries: true),
-                          if (widget.oscilloscopeAxisChartData.extraPlotLines !=
-                              null)
-                            ...widget.oscilloscopeAxisChartData.extraPlotLines!
-                                .entries
-                                .map((entry) {
-                              return PlotBand(
-                                  start: entry.key,
-                                  end: entry.key,
-                                  borderColor: entry.value,
-                                  borderWidth: 2,
-                                  dashArray: const <double>[5, 5],
-                                  shouldRenderAboveSeries: true);
-                            })
+                              shouldRenderAboveSeries: true,
+                            ),
+                            if (widget
+                                    .oscilloscopeAxisChartData
+                                    .extraPlotLines !=
+                                null)
+                              ...widget
+                                  .oscilloscopeAxisChartData
+                                  .extraPlotLines!
+                                  .entries
+                                  .map((entry) {
+                                    return PlotBand(
+                                      start: entry.key,
+                                      end: entry.key,
+                                      borderColor: entry.value,
+                                      borderWidth: 2,
+                                      dashArray: const <double>[5, 5],
+                                      shouldRenderAboveSeries: true,
+                                    );
+                                  }),
+                          ],
+                          key: _primaryYAxisRenderKey,
+                          minimum:
+                              -widget
+                                  .oscilloscopeAxisChartData
+                                  .verticalAxisValuePerDivision *
+                              widget
+                                  .oscilloscopeAxisChartData
+                                  .numberOfDivisions,
+                          maximum:
+                              widget
+                                  .oscilloscopeAxisChartData
+                                  .verticalAxisValuePerDivision *
+                              widget
+                                  .oscilloscopeAxisChartData
+                                  .numberOfDivisions,
+                          edgeLabelPlacement: EdgeLabelPlacement.shift,
+                          minorGridLines: const MinorGridLines(width: 0),
+                          interval: widget
+                              .oscilloscopeAxisChartData
+                              .verticalAxisValuePerDivision,
+                        ),
+                        series: [
+                          ..._dataSources.asMap().entries.map((entry) {
+                            return LineSeries<OscilloscopePoint, double>(
+                              key: ValueKey<String>(
+                                'series_${entry.key}_gen$_seriesGen',
+                              ),
+                              dataLabelSettings: const DataLabelSettings(
+                                isVisible: false,
+                              ),
+                              enableTooltip: widget
+                                  .oscilloscopeAxisChartData
+                                  .enableTooltip,
+                              dataSource: _dataSources[entry.key],
+                              onRendererCreated:
+                                  (ChartSeriesController controller) {
+                                    if (entry.key < _seriesControllers.length) {
+                                      _seriesControllers[entry.key] =
+                                          controller;
+                                    }
+                                  },
+                              xValueMapper: (OscilloscopePoint data, _) =>
+                                  data.x,
+                              yValueMapper: (OscilloscopePoint data, _) =>
+                                  data.y,
+                              animationDuration: 0,
+                              color:
+                                  widget.oscilloscopeAxisChartData.colors[entry
+                                          .key %
+                                      widget
+                                          .oscilloscopeAxisChartData
+                                          .colors
+                                          .length],
+                            );
+                          }),
                         ],
-                        key: _primaryYAxisRenderKey,
-                        minimum: -widget.oscilloscopeAxisChartData
-                                .verticalAxisValuePerDivision *
-                            widget.oscilloscopeAxisChartData.numberOfDivisions,
-                        maximum: widget.oscilloscopeAxisChartData
-                                .verticalAxisValuePerDivision *
-                            widget.oscilloscopeAxisChartData.numberOfDivisions,
-                        edgeLabelPlacement: EdgeLabelPlacement.shift,
-                        minorGridLines: const MinorGridLines(width: 0),
-                        interval: widget.oscilloscopeAxisChartData
-                            .verticalAxisValuePerDivision,
                       ),
-                      series: [
-                        ..._dataSources.asMap().entries.map((entry) {
-                          return LineSeries<OscilloscopePoint, double>(
-                            key: ValueKey<String>(
-                                'series_${entry.key}_gen$_seriesGen'),
-                            dataLabelSettings:
-                                const DataLabelSettings(isVisible: false),
-                            enableTooltip:
-                                widget.oscilloscopeAxisChartData.enableTooltip,
-                            dataSource: _dataSources[entry.key],
-                            onRendererCreated: (ChartSeriesController controller) {
-                              if (entry.key < _seriesControllers.length) {
-                                _seriesControllers[entry.key] = controller;
-                              }
-                            },
-                            xValueMapper: (OscilloscopePoint data, _) => data.x,
-                            yValueMapper: (OscilloscopePoint data, _) => data.y,
-                            animationDuration: 0,
-                            color: widget.oscilloscopeAxisChartData.colors[entry
-                                    .key %
-                                widget.oscilloscopeAxisChartData.colors.length],
-                          );
-                        })
-                      ],
-                    )),
+                    ),
                   ),
-                const SizedBox(width: 16),
-                ThresholdSlider(
-                  min: _thresholdProgressbarMinimum,
-                  max: _thresholdProgressbarMaximum,
-                  value: _thresholdProgressbarValue,
-                  sliderBottomPadding: _sliderBottomPadding,
-                  isSliderActive:
-                      widget.oscilloscopeAxisChartData.isThresholdSliderActive,
-                  isThresholdVisible:
-                      widget.oscilloscopeAxisChartData.isThresholdVisible,
-                  stepSize:
-                      widget.oscilloscopeAxisChartData.thresholdDragStepSize,
-                  thresholdValue: _thresholdValue,
-                  onDoubleTap: () {
-                    _showThresholdDialog(context);
-                  },
-                  onChanged: (dynamic value) {
-                    setState(() {
-                      _updateThresholdProgressbarValue(value);
-                    });
-                  },
-                  onChangeEnd: (dynamic value) {
-                    _commitThreshold(value);
-                  },
-                ),
-              ],
-            ),
+                  const SizedBox(width: 16),
+                  ThresholdSlider(
+                    min: _thresholdProgressbarMinimum,
+                    max: _thresholdProgressbarMaximum,
+                    value: _thresholdProgressbarValue,
+                    sliderBottomPadding: _sliderBottomPadding,
+                    isSliderActive: widget
+                        .oscilloscopeAxisChartData
+                        .isThresholdSliderActive,
+                    isThresholdVisible:
+                        widget.oscilloscopeAxisChartData.isThresholdVisible,
+                    stepSize:
+                        widget.oscilloscopeAxisChartData.thresholdDragStepSize,
+                    thresholdValue: _thresholdValue,
+                    onDoubleTap: () {
+                      _showThresholdDialog(context);
+                    },
+                    onChanged: (dynamic value) {
+                      setState(() {
+                        _updateThresholdProgressbarValue(value);
+                      });
+                    },
+                    onChangeEnd: (dynamic value) {
+                      _commitThreshold(value);
+                    },
+                  ),
+                ],
+              ),
             ),
           ),
         ),
@@ -564,14 +623,22 @@ class AlternativeSimpleOscilloscopeState
     // Calculate the zoomed min and max for the Y-axis
     double currentMin =
         -widget.oscilloscopeAxisChartData.verticalAxisValuePerDivision *
-            widget.oscilloscopeAxisChartData.numberOfDivisions;
+        widget.oscilloscopeAxisChartData.numberOfDivisions;
     double currentMax =
         widget.oscilloscopeAxisChartData.verticalAxisValuePerDivision *
-            widget.oscilloscopeAxisChartData.numberOfDivisions;
+        widget.oscilloscopeAxisChartData.numberOfDivisions;
 
-    double zoomedMin = _calculateZoomedMin(currentMin, currentMax, _zoomPosition);
-    double zoomedMax =
-        _calculateZoomedMax(zoomedMin, currentMin, currentMax, _zoomFactor);
+    double zoomedMin = _calculateZoomedMin(
+      currentMin,
+      currentMax,
+      _zoomPosition,
+    );
+    double zoomedMax = _calculateZoomedMax(
+      zoomedMin,
+      currentMin,
+      currentMax,
+      _zoomFactor,
+    );
 
     setState(() {
       _thresholdProgressbarMaximum = zoomedMax;
@@ -591,19 +658,21 @@ class AlternativeSimpleOscilloscopeState
           content: Directionality(
             textDirection: TextDirection.ltr,
             child: TextFormField(
-            initialValue: _thresholdValue.toStringAsFixed(2),
-            onChanged: (value) {
-              newValue = double.tryParse(value) ?? _thresholdValue;
-            },
-            keyboardType: const TextInputType.numberWithOptions(decimal: true),
-            inputFormatters: [
-              FilteringTextInputFormatter.allow(RegExp(r'^-?\d*\.?\d*')),
-            ],
-            onFieldSubmitted: (value) {
-              _commitThreshold(newValue);
-              Navigator.of(context).pop();
-            },
-          ),
+              initialValue: _thresholdValue.toStringAsFixed(2),
+              onChanged: (value) {
+                newValue = double.tryParse(value) ?? _thresholdValue;
+              },
+              keyboardType: const TextInputType.numberWithOptions(
+                decimal: true,
+              ),
+              inputFormatters: [
+                FilteringTextInputFormatter.allow(RegExp(r'^-?\d*\.?\d*')),
+              ],
+              onFieldSubmitted: (value) {
+                _commitThreshold(newValue);
+                Navigator.of(context).pop();
+              },
+            ),
           ),
           actions: <Widget>[
             TextButton(

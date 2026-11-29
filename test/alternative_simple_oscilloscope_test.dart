@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_test/flutter_test.dart';
 import 'package:floscilloscope/floscilloscope.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:syncfusion_flutter_charts/charts.dart';
 
 void main() {
@@ -24,7 +24,9 @@ void main() {
       );
     });
 
-    testWidgets('should render AlternativeSimpleOscilloscope widget', (WidgetTester tester) async {
+    testWidgets('should render AlternativeSimpleOscilloscope widget', (
+      WidgetTester tester,
+    ) async {
       await tester.pumpWidget(
         MaterialApp(
           home: Scaffold(
@@ -38,7 +40,9 @@ void main() {
       expect(find.byType(AlternativeSimpleOscilloscope), findsOneWidget);
     });
 
-    testWidgets('should display threshold slider when active', (WidgetTester tester) async {
+    testWidgets('should display threshold slider when active', (
+      WidgetTester tester,
+    ) async {
       final dataWithActiveSlider = OscilloscopeAxisChartData(
         dataPoints: testData.dataPoints,
         horizontalAxisLabel: testData.horizontalAxisLabel,
@@ -61,12 +65,14 @@ void main() {
 
       // Widget should render without errors when slider is active
       expect(find.byType(AlternativeSimpleOscilloscope), findsOneWidget);
-      
+
       // Pump a frame to ensure all widgets are built
       await tester.pump();
     });
 
-    testWidgets('should handle threshold value updates', (WidgetTester tester) async {
+    testWidgets('should handle threshold value updates', (
+      WidgetTester tester,
+    ) async {
       final dataWithCallback = OscilloscopeAxisChartData(
         dataPoints: testData.dataPoints,
         horizontalAxisLabel: testData.horizontalAxisLabel,
@@ -113,17 +119,13 @@ void main() {
       expect(find.byType(AlternativeSimpleOscilloscope), findsOneWidget);
     });
 
-    testWidgets('should handle multiple data series with custom colors', (WidgetTester tester) async {
+    testWidgets('should handle multiple data series with custom colors', (
+      WidgetTester tester,
+    ) async {
       final multiSeriesData = OscilloscopeAxisChartData(
         dataPoints: [
-          [
-            const OscilloscopePoint(0, 0),
-            const OscilloscopePoint(1, 1),
-          ],
-          [
-            const OscilloscopePoint(0, 1),
-            const OscilloscopePoint(1, 2),
-          ],
+          [const OscilloscopePoint(0, 0), const OscilloscopePoint(1, 1)],
+          [const OscilloscopePoint(0, 1), const OscilloscopePoint(1, 2)],
         ],
         horizontalAxisLabel: 'Time',
         verticalAxisLabel: 'Voltage',
@@ -153,10 +155,7 @@ void main() {
         verticalAxisLabel: testData.verticalAxisLabel,
         horizontalAxisUnit: testData.horizontalAxisUnit,
         verticalAxisUnit: testData.verticalAxisUnit,
-        extraPlotLines: {
-          1.5: Colors.grey,
-          2.5: Colors.black,
-        },
+        extraPlotLines: {1.5: Colors.grey, 2.5: Colors.black},
       );
 
       await tester.pumpWidget(
@@ -172,7 +171,9 @@ void main() {
       expect(find.byType(AlternativeSimpleOscilloscope), findsOneWidget);
     });
 
-    testWidgets('exposes a public state reachable via GlobalKey', (WidgetTester tester) async {
+    testWidgets('exposes a public state reachable via GlobalKey', (
+      WidgetTester tester,
+    ) async {
       final key = GlobalKey<AlternativeSimpleOscilloscopeState>();
 
       await tester.pumpWidget(
@@ -189,7 +190,9 @@ void main() {
       expect(key.currentState, isA<AlternativeSimpleOscilloscopeState>());
     });
 
-    testWidgets('handles data shrink without throwing', (WidgetTester tester) async {
+    testWidgets('handles data shrink without throwing', (
+      WidgetTester tester,
+    ) async {
       final harnessKey = GlobalKey<_DataHarnessState>();
       final shorter = OscilloscopeAxisChartData(
         dataPoints: [
@@ -216,7 +219,9 @@ void main() {
       expect(find.byType(AlternativeSimpleOscilloscope), findsOneWidget);
     });
 
-    testWidgets('handles data grow without throwing', (WidgetTester tester) async {
+    testWidgets('handles data grow without throwing', (
+      WidgetTester tester,
+    ) async {
       final harnessKey = GlobalKey<_DataHarnessState>();
       final longer = OscilloscopeAxisChartData(
         dataPoints: [
@@ -249,7 +254,9 @@ void main() {
       expect(find.byType(AlternativeSimpleOscilloscope), findsOneWidget);
     });
 
-    testWidgets('handles series count changes without throwing', (WidgetTester tester) async {
+    testWidgets('handles series count changes without throwing', (
+      WidgetTester tester,
+    ) async {
       final harnessKey = GlobalKey<_DataHarnessState>();
 
       await tester.pumpWidget(
@@ -261,26 +268,30 @@ void main() {
       );
       await tester.pump();
 
-      harnessKey.currentState!.replace(OscilloscopeAxisChartData(
-        dataPoints: <List<OscilloscopePoint>>[],
-        horizontalAxisLabel: 'Time',
-        verticalAxisLabel: 'Voltage',
-        horizontalAxisUnit: 's',
-        verticalAxisUnit: 'V',
-      ));
+      harnessKey.currentState!.replace(
+        OscilloscopeAxisChartData(
+          dataPoints: <List<OscilloscopePoint>>[],
+          horizontalAxisLabel: 'Time',
+          verticalAxisLabel: 'Voltage',
+          horizontalAxisUnit: 's',
+          verticalAxisUnit: 'V',
+        ),
+      );
       await tester.pump();
 
-      harnessKey.currentState!.replace(OscilloscopeAxisChartData(
-        dataPoints: [
-          [const OscilloscopePoint(0, 0)],
-          [const OscilloscopePoint(0, 1)],
-          [const OscilloscopePoint(0, 2)],
-        ],
-        horizontalAxisLabel: 'Time',
-        verticalAxisLabel: 'Voltage',
-        horizontalAxisUnit: 's',
-        verticalAxisUnit: 'V',
-      ));
+      harnessKey.currentState!.replace(
+        OscilloscopeAxisChartData(
+          dataPoints: [
+            [const OscilloscopePoint(0, 0)],
+            [const OscilloscopePoint(0, 1)],
+            [const OscilloscopePoint(0, 2)],
+          ],
+          horizontalAxisLabel: 'Time',
+          verticalAxisLabel: 'Voltage',
+          horizontalAxisUnit: 's',
+          verticalAxisUnit: 'V',
+        ),
+      );
       await tester.pump();
 
       harnessKey.currentState!.replace(testData);
@@ -289,7 +300,9 @@ void main() {
       expect(find.byType(AlternativeSimpleOscilloscope), findsOneWidget);
     });
 
-    testWidgets('clearData() immediately empties the chart without throwing', (WidgetTester tester) async {
+    testWidgets('clearData() immediately empties the chart without throwing', (
+      WidgetTester tester,
+    ) async {
       final chartKey = GlobalKey<AlternativeSimpleOscilloscopeState>();
 
       await tester.pumpWidget(
@@ -311,7 +324,9 @@ void main() {
       expect(chartKey.currentState, isNotNull);
     });
 
-    testWidgets('chart can be repopulated after clearData()', (WidgetTester tester) async {
+    testWidgets('chart can be repopulated after clearData()', (
+      WidgetTester tester,
+    ) async {
       final chartKey = GlobalKey<AlternativeSimpleOscilloscopeState>();
       final harnessKey = GlobalKey<_DataWrapperState>();
       final freshData = OscilloscopeAxisChartData(
@@ -343,8 +358,9 @@ void main() {
       expect(find.byType(AlternativeSimpleOscilloscope), findsOneWidget);
     });
 
-    testWidgets('recaptures series controllers after a count change',
-        (WidgetTester tester) async {
+    testWidgets('recaptures series controllers after a count change', (
+      WidgetTester tester,
+    ) async {
       final chartKey = GlobalKey<AlternativeSimpleOscilloscopeState>();
       final harnessKey = GlobalKey<_DataHarnessState>();
 
@@ -364,7 +380,7 @@ void main() {
           [
             const OscilloscopePoint(0, 0),
             const OscilloscopePoint(1, 1),
-            const OscilloscopePoint(2, 2)
+            const OscilloscopePoint(2, 2),
           ],
         ],
         horizontalAxisLabel: 'Time',
@@ -377,7 +393,10 @@ void main() {
         MaterialApp(
           home: Scaffold(
             body: _DataHarness(
-                key: harnessKey, chartKey: chartKey, data: threeSeries),
+              key: harnessKey,
+              chartKey: chartKey,
+              data: threeSeries,
+            ),
           ),
         ),
       );
@@ -391,19 +410,21 @@ void main() {
 
       // A subsequent same-count data update must still reach the controller
       // (this is exactly the stale-data regression).
-      harnessKey.currentState!.replace(OscilloscopeAxisChartData(
-        dataPoints: [
-          [
-            const OscilloscopePoint(0, 5),
-            const OscilloscopePoint(1, 6),
-            const OscilloscopePoint(2, 7)
+      harnessKey.currentState!.replace(
+        OscilloscopeAxisChartData(
+          dataPoints: [
+            [
+              const OscilloscopePoint(0, 5),
+              const OscilloscopePoint(1, 6),
+              const OscilloscopePoint(2, 7),
+            ],
           ],
-        ],
-        horizontalAxisLabel: 'Time',
-        verticalAxisLabel: 'Voltage',
-        horizontalAxisUnit: 's',
-        verticalAxisUnit: 'V',
-      ));
+          horizontalAxisLabel: 'Time',
+          verticalAxisLabel: 'Voltage',
+          horizontalAxisUnit: 's',
+          verticalAxisUnit: 'V',
+        ),
+      );
       await tester.pumpAndSettle();
       expect(chartKey.currentState!.controllerCount, 1);
 
@@ -413,8 +434,9 @@ void main() {
       expect(chartKey.currentState!.controllerCount, 3);
     });
 
-    testWidgets('threshold value is not reverted by a data-tick rebuild',
-        (WidgetTester tester) async {
+    testWidgets('threshold value is not reverted by a data-tick rebuild', (
+      WidgetTester tester,
+    ) async {
       final chartKey = GlobalKey<AlternativeSimpleOscilloscopeState>();
       final harnessKey = GlobalKey<_DataHarnessState>();
 
@@ -422,7 +444,10 @@ void main() {
         MaterialApp(
           home: Scaffold(
             body: _DataHarness(
-                key: harnessKey, chartKey: chartKey, data: testData),
+              key: harnessKey,
+              chartKey: chartKey,
+              data: testData,
+            ),
           ),
         ),
       );
@@ -441,8 +466,9 @@ void main() {
       expect(chartKey.currentState!.currentThresholdValue, 3.5);
     });
 
-    testWidgets('wraps the chart in a RepaintBoundary',
-        (WidgetTester tester) async {
+    testWidgets('wraps the chart in a RepaintBoundary', (
+      WidgetTester tester,
+    ) async {
       await tester.pumpWidget(
         MaterialApp(
           home: Scaffold(
@@ -463,123 +489,127 @@ void main() {
     });
 
     testWidgets(
-        'threshold slider drag-end without a callback reverts to the prop threshold',
-        (WidgetTester tester) async {
-      final key = GlobalKey<AlternativeSimpleOscilloscopeState>();
-      final data = OscilloscopeAxisChartData(
-        dataPoints: testData.dataPoints,
-        horizontalAxisLabel: testData.horizontalAxisLabel,
-        verticalAxisLabel: testData.verticalAxisLabel,
-        horizontalAxisUnit: testData.horizontalAxisUnit,
-        verticalAxisUnit: testData.verticalAxisUnit,
-        threshold: 2.0,
-      );
-
-      await tester.pumpWidget(
-        MaterialApp(
-          home: Scaffold(
-            body: AlternativeSimpleOscilloscope(
-              key: key,
-              oscilloscopeAxisChartData: data,
-            ),
-          ),
-        ),
-      );
-
-      final slider =
-          tester.widget<ThresholdSlider>(find.byType(ThresholdSlider));
-      slider.onChangeEnd(4.5);
-      await tester.pump();
-
-      expect(key.currentState!.currentThresholdValue, 2.0);
-    });
-
-    testWidgets(
-        'threshold slider drag-end with a callback commits the value and invokes the callback',
-        (WidgetTester tester) async {
-      final key = GlobalKey<AlternativeSimpleOscilloscopeState>();
-      double? receivedValue;
-      final data = OscilloscopeAxisChartData(
-        dataPoints: testData.dataPoints,
-        horizontalAxisLabel: testData.horizontalAxisLabel,
-        verticalAxisLabel: testData.verticalAxisLabel,
-        horizontalAxisUnit: testData.horizontalAxisUnit,
-        verticalAxisUnit: testData.verticalAxisUnit,
-        threshold: 2.0,
-        onThresholdValueChanged: (value) => receivedValue = value,
-      );
-
-      await tester.pumpWidget(
-        MaterialApp(
-          home: Scaffold(
-            body: AlternativeSimpleOscilloscope(
-              key: key,
-              oscilloscopeAxisChartData: data,
-            ),
-          ),
-        ),
-      );
-
-      final slider =
-          tester.widget<ThresholdSlider>(find.byType(ThresholdSlider));
-      slider.onChangeEnd(4.5);
-      await tester.pump();
-
-      expect(key.currentState!.currentThresholdValue, 4.5);
-      expect(receivedValue, 4.5);
-    });
-
-    testWidgets(
-      'threshold resets to the new prop value on didUpdateWidget',
+      'threshold slider drag-end without a callback reverts to the prop threshold',
       (WidgetTester tester) async {
-        final chartKey = GlobalKey<AlternativeSimpleOscilloscopeState>();
-        final harnessKey = GlobalKey<_DataHarnessState>();
-
-        final initialData = OscilloscopeAxisChartData(
+        final key = GlobalKey<AlternativeSimpleOscilloscopeState>();
+        final data = OscilloscopeAxisChartData(
           dataPoints: testData.dataPoints,
           horizontalAxisLabel: testData.horizontalAxisLabel,
           verticalAxisLabel: testData.verticalAxisLabel,
           horizontalAxisUnit: testData.horizontalAxisUnit,
           verticalAxisUnit: testData.verticalAxisUnit,
           threshold: 2.0,
-          onThresholdValueChanged: (_) {},
         );
 
         await tester.pumpWidget(
           MaterialApp(
             home: Scaffold(
-              body: _DataHarness(
-                key: harnessKey,
-                chartKey: chartKey,
-                data: initialData,
+              body: AlternativeSimpleOscilloscope(
+                key: key,
+                oscilloscopeAxisChartData: data,
               ),
             ),
           ),
         );
-        await tester.pumpAndSettle();
 
-        final slider =
-            tester.widget<ThresholdSlider>(find.byType(ThresholdSlider));
+        final slider = tester.widget<ThresholdSlider>(
+          find.byType(ThresholdSlider),
+        );
         slider.onChangeEnd(4.5);
         await tester.pump();
-        expect(chartKey.currentState!.currentThresholdValue, 4.5);
 
-        final newData = OscilloscopeAxisChartData(
+        expect(key.currentState!.currentThresholdValue, 2.0);
+      },
+    );
+
+    testWidgets(
+      'threshold slider drag-end with a callback commits the value and invokes the callback',
+      (WidgetTester tester) async {
+        final key = GlobalKey<AlternativeSimpleOscilloscopeState>();
+        double? receivedValue;
+        final data = OscilloscopeAxisChartData(
           dataPoints: testData.dataPoints,
           horizontalAxisLabel: testData.horizontalAxisLabel,
           verticalAxisLabel: testData.verticalAxisLabel,
           horizontalAxisUnit: testData.horizontalAxisUnit,
           verticalAxisUnit: testData.verticalAxisUnit,
-          threshold: 6.0,
-          onThresholdValueChanged: (_) {},
+          threshold: 2.0,
+          onThresholdValueChanged: (value) => receivedValue = value,
         );
 
-        harnessKey.currentState!.replace(newData);
-        await tester.pumpAndSettle();
+        await tester.pumpWidget(
+          MaterialApp(
+            home: Scaffold(
+              body: AlternativeSimpleOscilloscope(
+                key: key,
+                oscilloscopeAxisChartData: data,
+              ),
+            ),
+          ),
+        );
 
-        expect(chartKey.currentState!.currentThresholdValue, 6.0);
+        final slider = tester.widget<ThresholdSlider>(
+          find.byType(ThresholdSlider),
+        );
+        slider.onChangeEnd(4.5);
+        await tester.pump();
+
+        expect(key.currentState!.currentThresholdValue, 4.5);
+        expect(receivedValue, 4.5);
       },
     );
+
+    testWidgets('threshold resets to the new prop value on didUpdateWidget', (
+      WidgetTester tester,
+    ) async {
+      final chartKey = GlobalKey<AlternativeSimpleOscilloscopeState>();
+      final harnessKey = GlobalKey<_DataHarnessState>();
+
+      final initialData = OscilloscopeAxisChartData(
+        dataPoints: testData.dataPoints,
+        horizontalAxisLabel: testData.horizontalAxisLabel,
+        verticalAxisLabel: testData.verticalAxisLabel,
+        horizontalAxisUnit: testData.horizontalAxisUnit,
+        verticalAxisUnit: testData.verticalAxisUnit,
+        threshold: 2.0,
+        onThresholdValueChanged: (_) {},
+      );
+
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: _DataHarness(
+              key: harnessKey,
+              chartKey: chartKey,
+              data: initialData,
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final slider = tester.widget<ThresholdSlider>(
+        find.byType(ThresholdSlider),
+      );
+      slider.onChangeEnd(4.5);
+      await tester.pump();
+      expect(chartKey.currentState!.currentThresholdValue, 4.5);
+
+      final newData = OscilloscopeAxisChartData(
+        dataPoints: testData.dataPoints,
+        horizontalAxisLabel: testData.horizontalAxisLabel,
+        verticalAxisLabel: testData.verticalAxisLabel,
+        horizontalAxisUnit: testData.horizontalAxisUnit,
+        verticalAxisUnit: testData.verticalAxisUnit,
+        threshold: 6.0,
+        onThresholdValueChanged: (_) {},
+      );
+
+      harnessKey.currentState!.replace(newData);
+      await tester.pumpAndSettle();
+
+      expect(chartKey.currentState!.currentThresholdValue, 6.0);
+    });
 
     testWidgets(
       'dialog Update button reverts to prop threshold without callback',
@@ -606,7 +636,10 @@ void main() {
         );
         await tester.pumpAndSettle();
 
-        tester.widget<ThresholdSlider>(find.byType(ThresholdSlider)).onDoubleTap?.call();
+        tester
+            .widget<ThresholdSlider>(find.byType(ThresholdSlider))
+            .onDoubleTap
+            ?.call();
         await tester.pumpAndSettle();
 
         await tester.enterText(find.byType(TextFormField), '4.5');
@@ -617,44 +650,46 @@ void main() {
       },
     );
 
-    testWidgets(
-      'dialog Update button with callback commits the value',
-      (WidgetTester tester) async {
-        final key = GlobalKey<AlternativeSimpleOscilloscopeState>();
-        double? receivedValue;
-        final data = OscilloscopeAxisChartData(
-          dataPoints: testData.dataPoints,
-          horizontalAxisLabel: testData.horizontalAxisLabel,
-          verticalAxisLabel: testData.verticalAxisLabel,
-          horizontalAxisUnit: testData.horizontalAxisUnit,
-          verticalAxisUnit: testData.verticalAxisUnit,
-          threshold: 2.0,
-          onThresholdValueChanged: (value) => receivedValue = value,
-        );
+    testWidgets('dialog Update button with callback commits the value', (
+      WidgetTester tester,
+    ) async {
+      final key = GlobalKey<AlternativeSimpleOscilloscopeState>();
+      double? receivedValue;
+      final data = OscilloscopeAxisChartData(
+        dataPoints: testData.dataPoints,
+        horizontalAxisLabel: testData.horizontalAxisLabel,
+        verticalAxisLabel: testData.verticalAxisLabel,
+        horizontalAxisUnit: testData.horizontalAxisUnit,
+        verticalAxisUnit: testData.verticalAxisUnit,
+        threshold: 2.0,
+        onThresholdValueChanged: (value) => receivedValue = value,
+      );
 
-        await tester.pumpWidget(
-          MaterialApp(
-            home: Scaffold(
-              body: AlternativeSimpleOscilloscope(
-                key: key,
-                oscilloscopeAxisChartData: data,
-              ),
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: AlternativeSimpleOscilloscope(
+              key: key,
+              oscilloscopeAxisChartData: data,
             ),
           ),
-        );
-        await tester.pumpAndSettle();
+        ),
+      );
+      await tester.pumpAndSettle();
 
-        tester.widget<ThresholdSlider>(find.byType(ThresholdSlider)).onDoubleTap?.call();
-        await tester.pumpAndSettle();
+      tester
+          .widget<ThresholdSlider>(find.byType(ThresholdSlider))
+          .onDoubleTap
+          ?.call();
+      await tester.pumpAndSettle();
 
-        await tester.enterText(find.byType(TextFormField), '4.5');
-        await tester.tap(find.widgetWithText(TextButton, 'Update'));
-        await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextFormField), '4.5');
+      await tester.tap(find.widgetWithText(TextButton, 'Update'));
+      await tester.pumpAndSettle();
 
-        expect(key.currentState!.currentThresholdValue, 4.5);
-        expect(receivedValue, 4.5);
-      },
-    );
+      expect(key.currentState!.currentThresholdValue, 4.5);
+      expect(receivedValue, 4.5);
+    });
   });
 }
 
@@ -692,11 +727,7 @@ class _DataHarnessState extends State<_DataHarness> {
 class _DataWrapper extends StatefulWidget {
   final GlobalKey<AlternativeSimpleOscilloscopeState> chartKey;
   final OscilloscopeAxisChartData data;
-  const _DataWrapper({
-    super.key,
-    required this.chartKey,
-    required this.data,
-  });
+  const _DataWrapper({super.key, required this.chartKey, required this.data});
 
   @override
   State<_DataWrapper> createState() => _DataWrapperState();

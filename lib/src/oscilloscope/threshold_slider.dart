@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:syncfusion_flutter_core/theme.dart';
 import 'package:syncfusion_flutter_sliders/sliders.dart';
 
@@ -192,18 +192,21 @@ class _ThresholdSliderState extends State<ThresholdSlider> {
                           overlayRadius: 0,
                           thumbRadius: 0,
                           labelOffset: const Offset(60, 0),
-                          disabledActiveTrackColor:
-                              Theme.of(context).disabledColor,
-                          disabledInactiveTrackColor:
-                              Theme.of(context).disabledColor,
+                          disabledActiveTrackColor: Theme.of(
+                            context,
+                          ).disabledColor,
+                          disabledInactiveTrackColor: Theme.of(
+                            context,
+                          ).disabledColor,
                         ),
                         child: SfSlider.vertical(
                           stepSize: widget.stepSize,
                           tooltipTextFormatterCallback:
                               (dynamic actualValue, String formattedText) =>
                                   _tempThresholdValue.toStringAsFixed(2),
-                          overlayShape:
-                              const CustomOverlayShape(overlayRadius: 10),
+                          overlayShape: const CustomOverlayShape(
+                            overlayRadius: 10,
+                          ),
                           thumbShape: const CustomThumbShape(thumbRadius: 10),
                           min: widget.min,
                           max: widget.max,
@@ -252,16 +255,19 @@ class CustomThumbShape extends SfThumbShape {
   const CustomThumbShape({required this.thumbRadius});
 
   @override
-  void paint(PaintingContext context, Offset center,
-      {required RenderBox parentBox,
-      required RenderBox? child,
-      required SfSliderThemeData themeData,
-      SfRangeValues? currentValues,
-      dynamic currentValue,
-      required Paint? paint,
-      required Animation<double> enableAnimation,
-      required TextDirection textDirection,
-      required SfThumb? thumb}) {
+  void paint(
+    PaintingContext context,
+    Offset center, {
+    required RenderBox parentBox,
+    required RenderBox? child,
+    required SfSliderThemeData themeData,
+    SfRangeValues? currentValues,
+    dynamic currentValue,
+    required Paint? paint,
+    required Animation<double> enableAnimation,
+    required TextDirection textDirection,
+    required SfThumb? thumb,
+  }) {
     final Paint paint = Paint()..color = themeData.thumbColor ?? Colors.blue;
     context.canvas.drawCircle(center, thumbRadius, paint);
   }
@@ -276,14 +282,17 @@ class CustomOverlayShape extends SfOverlayShape {
   const CustomOverlayShape({required this.overlayRadius});
 
   @override
-  void paint(PaintingContext context, Offset center,
-      {required RenderBox parentBox,
-      required SfSliderThemeData themeData,
-      SfRangeValues? currentValues,
-      dynamic currentValue,
-      required Paint? paint,
-      required Animation<double> animation,
-      required SfThumb? thumb}) {
+  void paint(
+    PaintingContext context,
+    Offset center, {
+    required RenderBox parentBox,
+    required SfSliderThemeData themeData,
+    SfRangeValues? currentValues,
+    dynamic currentValue,
+    required Paint? paint,
+    required Animation<double> animation,
+    required SfThumb? thumb,
+  }) {
     final Paint paint = Paint()..color = themeData.thumbColor ?? Colors.blue;
     context.canvas.drawCircle(center, overlayRadius, paint);
   }

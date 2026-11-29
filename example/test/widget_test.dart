@@ -6,13 +6,15 @@
 // tree, read text, and verify that the values of widget properties are correct.
 
 import 'package:example/main.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_test/flutter_test.dart';
 import 'package:floscilloscope/floscilloscope.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   group('Floscilloscope Example App Tests', () {
-    testWidgets('should render the example app with oscilloscope widgets', (WidgetTester tester) async {
+    testWidgets('should render the example app with oscilloscope widgets', (
+      WidgetTester tester,
+    ) async {
       // Build our app and trigger a frame.
       await tester.pumpWidget(const MyApp());
 
@@ -27,7 +29,9 @@ void main() {
       await tester.pump();
     });
 
-    testWidgets('should display oscilloscope widgets with test data', (WidgetTester tester) async {
+    testWidgets('should display oscilloscope widgets with test data', (
+      WidgetTester tester,
+    ) async {
       // Build the app
       await tester.pumpWidget(const MyApp());
 
@@ -43,7 +47,9 @@ void main() {
       expect(find.byType(Column), findsAtLeastNWidgets(1));
     });
 
-    testWidgets('should handle app navigation and structure', (WidgetTester tester) async {
+    testWidgets('should handle app navigation and structure', (
+      WidgetTester tester,
+    ) async {
       // Build the app
       await tester.pumpWidget(const MyApp());
 

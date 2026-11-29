@@ -3,7 +3,7 @@ import 'dart:developer';
 import 'dart:math' hide log;
 
 import 'package:floscilloscope/floscilloscope.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   runApp(const MyApp());
@@ -109,9 +109,7 @@ class _MyHomePageState extends State<MyHomePage> {
           children: <Widget>[
             Flexible(
               flex: 1,
-              child: SimpleOscilloscope(
-                oscilloscopeAxisChartData: _chartData,
-              ),
+              child: SimpleOscilloscope(oscilloscopeAxisChartData: _chartData),
             ),
             Flexible(
               flex: 1,

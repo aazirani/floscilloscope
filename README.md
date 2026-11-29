@@ -48,7 +48,7 @@ Add `floscilloscope` as a dependency in your `pubspec.yaml` file:
 
 ```yaml
 dependencies:
-  floscilloscope: ^1.2.0
+  floscilloscope: ^1.3.0
 ```
 
 Then run `flutter pub get` to fetch the package.
@@ -60,7 +60,7 @@ Then run `flutter pub get` to fetch the package.
 The `SimpleOscilloscope` widget provides a straightforward oscilloscope chart with essential features like threshold lines and sliders. It uses the fl_chart package.
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:floscilloscope/floscilloscope.dart';
 
 class OscilloscopeExample extends StatelessWidget {
@@ -106,7 +106,7 @@ class OscilloscopeExample extends StatelessWidget {
 The `AlternativeSimpleOscilloscope` offers additional customization options and different interaction behaviors compared to the `SimpleOscilloscope`. It uses the syncfusion_flutter_charts package.
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:floscilloscope/floscilloscope.dart';
 
 class AlternativeOscilloscopeExample extends StatelessWidget {
