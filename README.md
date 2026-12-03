@@ -36,7 +36,7 @@ A customizable oscilloscope widget for Flutter, providing features such as dynam
 - **Customizable Axes:** Define labels, units, and scales for both horizontal and vertical axes.
 - **Multiple Data Series Support:** Display multiple lines with customizable colors for comprehensive data analysis.
 - **Extra Plot Lines:** Add additional horizontal lines for markers or reference points.
-- **Interactive Threshold Manipulation:** Double-tap to reset thresholds or open dialogs for precise adjustments.
+- **Interactive Threshold Manipulation:** Drag the threshold slider, or double-tap it to type a precise value in a dialog (turn the dialog off with `isThresholdDialogEnabled: false`).
 - **Optimized Performance:** Efficient rendering with `RepaintBoundary` and optimized widget structures.
 - **Real-time Streaming & Instant Clearing:** `AlternativeSimpleOscilloscope` streams high-frequency data updates without full chart rebuilds, and can be cleared instantly via `clearData()`.
 - **RTL Layout Support:** Charts, sliders, and dialogs render correctly in both LTR and RTL locales.
@@ -48,7 +48,7 @@ Add `floscilloscope` as a dependency in your `pubspec.yaml` file:
 
 ```yaml
 dependencies:
-  floscilloscope: ^1.3.0
+  floscilloscope: ^1.4.0
 ```
 
 Then run `flutter pub get` to fetch the package.
@@ -204,6 +204,7 @@ final oscilloscopeData = OscilloscopeAxisChartData(
   },
   colors: [Colors.green, Colors.orange],
   isThresholdSliderActive: true,
+  isThresholdDialogEnabled: true, // false: double-tapping the slider opens no dialog
   threshold: 2.0,
   thresholdDragStepSize: 0.1,
   extraPlotLines: {

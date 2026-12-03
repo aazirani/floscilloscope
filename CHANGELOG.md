@@ -73,3 +73,7 @@
 
 * Moved from the framework's `package:flutter/material.dart` to `package:material_ui/material_ui.dart`, where Material lives since Flutter 3.47. The oscilloscopes and the threshold slider now read the app's `material_ui` theme (`Theme.of(context).primaryColor`, `disabledColor`), as Syncfusion 35 already does, so apps on `material_ui` need no compatibility bridge for this package. The example app and the README use `material_ui` too.
 * BREAKING: raised the minimum Dart SDK to `^3.13.0` and Flutter to `>=3.47.0`, as required by `material_ui`.
+
+## 1.4.0
+
+* Added `OscilloscopeAxisChartData.isThresholdDialogEnabled` (default `true`). Set it to `false` and double-tapping the threshold slider of `SimpleOscilloscope` or `AlternativeSimpleOscilloscope` opens no dialog; the slider then has no double-tap handler at all, so single taps are not delayed waiting for a second one. For apps that offer their own way of entering the threshold.

@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart';
 import 'package:floscilloscope/floscilloscope.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -363,5 +364,45 @@ void main() {
       expect(key.currentState!.currentThresholdValue, 4.5);
       expect(receivedValue, 4.5);
     });
+
+    testWidgets(
+      'isThresholdDialogEnabled false: a double tap opens no dialog',
+      (WidgetTester tester) async {
+        final data = OscilloscopeAxisChartData(
+          dataPoints: testData.dataPoints,
+          horizontalAxisLabel: testData.horizontalAxisLabel,
+          verticalAxisLabel: testData.verticalAxisLabel,
+          horizontalAxisUnit: testData.horizontalAxisUnit,
+          verticalAxisUnit: testData.verticalAxisUnit,
+          threshold: 2.0,
+          isThresholdDialogEnabled: false,
+        );
+
+        await tester.pumpWidget(
+          MaterialApp(
+            home: Scaffold(
+              body: SimpleOscilloscope(oscilloscopeAxisChartData: data),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        expect(
+          tester
+              .widget<ThresholdSlider>(find.byType(ThresholdSlider))
+              .onDoubleTap,
+          isNull,
+        );
+        final slider = tester.getCenter(find.byType(ThresholdSlider));
+        await tester.tapAt(slider);
+        await tester.pump(kDoubleTapMinTime);
+        await tester.tapAt(slider);
+        await tester.pumpAndSettle();
+        expect(find.byType(AlertDialog), findsNothing);
+        expect(find.byType(TextFormField), findsNothing);
+        // The slider's own tap feedback timer.
+        await tester.pump(const Duration(seconds: 1));
+      },
+    );
   });
 }

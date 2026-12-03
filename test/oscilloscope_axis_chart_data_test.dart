@@ -55,6 +55,7 @@ void main() {
       expect(data.isThresholdVisible, isTrue);
       expect(data.colors, equals([Colors.teal, Colors.yellow, Colors.purple]));
       expect(data.isThresholdSliderActive, isTrue);
+      expect(data.isThresholdDialogEnabled, isTrue);
       expect(data.threshold, equals(0.0));
       expect(data.enableTooltip, isFalse);
     });
@@ -78,6 +79,7 @@ void main() {
         isThresholdVisible: false,
         colors: customColors,
         isThresholdSliderActive: false,
+        isThresholdDialogEnabled: false,
         threshold: 1.5,
         thresholdDragStepSize: 0.1,
         extraPlotLines: extraPlotLines,
@@ -93,6 +95,7 @@ void main() {
       expect(data.isThresholdVisible, isFalse);
       expect(data.colors, equals(customColors));
       expect(data.isThresholdSliderActive, isFalse);
+      expect(data.isThresholdDialogEnabled, isFalse);
       expect(data.threshold, equals(1.5));
       expect(data.thresholdDragStepSize, equals(0.1));
       expect(data.extraPlotLines, equals(extraPlotLines));

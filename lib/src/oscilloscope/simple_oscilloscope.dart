@@ -417,9 +417,12 @@ class SimpleOscilloscopeState extends State<SimpleOscilloscope> {
                     stepSize:
                         widget.oscilloscopeAxisChartData.thresholdDragStepSize,
                     thresholdValue: _thresholdValue,
-                    onDoubleTap: () {
-                      _showThresholdDialog(context);
-                    },
+                    onDoubleTap:
+                        widget
+                            .oscilloscopeAxisChartData
+                            .isThresholdDialogEnabled
+                        ? () => _showThresholdDialog(context)
+                        : null,
                     onChanged: (dynamic value) {
                       setState(() {
                         _updateThresholdProgressbarValue(value);

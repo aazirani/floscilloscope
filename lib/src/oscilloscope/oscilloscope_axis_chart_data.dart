@@ -137,6 +137,13 @@ class OscilloscopeAxisChartData {
   /// value dynamically. Default value is true.
   final bool isThresholdSliderActive;
 
+  /// Whether double-tapping the threshold slider opens a dialog for typing
+  /// the threshold value.
+  ///
+  /// Set to false when the app offers its own way of entering the value;
+  /// the slider then has no double-tap handler at all. Default value is true.
+  final bool isThresholdDialogEnabled;
+
   /// The current threshold value.
   ///
   /// This horizontal reference line helps identify when signals cross
@@ -207,6 +214,7 @@ class OscilloscopeAxisChartData {
     this.onThresholdValueChanged,
     this.colors = const [Colors.teal, Colors.yellow, Colors.purple],
     this.isThresholdSliderActive = true,
+    this.isThresholdDialogEnabled = true,
     this.threshold = 0.0,
     this.thresholdDragStepSize,
     this.extraPlotLines,
